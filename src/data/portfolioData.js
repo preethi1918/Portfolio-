@@ -321,3 +321,13 @@ export const CERTIFICATIONS_LIST = [
     },
   },
 ];
+
+export const CONTACT_DATA = {
+  heading: "Let's build something meaningful together.",
+  description:
+    "I'm always interested in connecting with people, exploring opportunities and learning about innovative projects.",
+  email: 'preethiravi981@gmail.com',
+  phone: '+91 6381912603',
+  phoneHref: 'tel:+916381912603',
+  location: 'Trichy, Tamil Nadu, India.',
+};

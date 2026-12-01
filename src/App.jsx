@@ -8,6 +8,7 @@ import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Achievements from './components/Achievements';
 import Certifications from './components/Certifications';
+import Contact from './components/Contact';
 
 export function App() {
   return (
@@ -22,6 +23,7 @@ export function App() {
         <Experience />
         <Achievements />
         <Certifications />
+        <Contact />
       </main>
     </div>
   );
