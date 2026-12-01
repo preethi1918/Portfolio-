@@ -81,3 +81,33 @@ export const ABOUT_DATA = {
     },
   ],
 };
+
+export const EDUCATION_LIST = [
+  {
+    id: 'vsb-engineering-college',
+    index: '01',
+    institution: 'V.S.B. Engineering College',
+    degree: 'B.Tech – Artificial Intelligence and Data Science',
+    period: 'Expected Graduation: 2028',
+    metric: 'CGPA: 8.31',
+    location: 'Location: Karur, India.',
+  },
+  {
+    id: 'st-annes-school',
+    index: '02',
+    institution: "St. Anne's Girls Higher Secondary School",
+    degree: 'Higher Secondary Education',
+    period: '2023 – 2024',
+    metric: 'Percentage: 83.3%',
+    location: '',
+  },
+  {
+    id: 'little-flower-school',
+    index: '03',
+    institution: 'Little Flower Higher Secondary School',
+    degree: 'SSLC',
+    period: '2021 – 2022',
+    metric: 'Percentage: 85%',
+    location: '',
+  },
+];
