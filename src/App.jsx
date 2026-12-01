@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Education from './components/Education';
+import Skills from './components/Skills';
 
 export function App() {
   return (
@@ -12,6 +13,7 @@ export function App() {
         <Hero />
         <About />
         <Education />
+        <Skills />
       </main>
     </div>
   );

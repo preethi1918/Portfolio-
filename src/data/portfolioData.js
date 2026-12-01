@@ -111,3 +111,42 @@ export const EDUCATION_LIST = [
     location: '',
   },
 ];
+
+export const SKILL_CATEGORIES = [
+  {
+    id: 'programming',
+    index: '01',
+    title: 'PROGRAMMING',
+    items: ['Java', 'Python', 'C'],
+  },
+  {
+    id: 'database',
+    index: '02',
+    title: 'DATABASE',
+    items: ['SQL', 'MySQL', 'MongoDB'],
+  },
+  {
+    id: 'data-analytics',
+    index: '03',
+    title: 'DATA ANALYTICS',
+    items: ['Excel', 'Power BI', 'Data Cleaning', 'Exploratory Data Analysis'],
+  },
+  {
+    id: 'frameworks',
+    index: '04',
+    title: 'FRAMEWORKS',
+    items: ['React.js', 'FastAPI'],
+  },
+  {
+    id: 'tools',
+    index: '05',
+    title: 'TOOLS',
+    items: ['Git', 'GitHub', 'VS Code'],
+  },
+  {
+    id: 'soft-skills',
+    index: '06',
+    title: 'SOFT SKILLS',
+    items: ['Leadership', 'Adaptability', 'Problem-Solving', 'Team Collaboration'],
+  },
+];
