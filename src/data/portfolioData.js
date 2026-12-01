@@ -56,3 +56,28 @@ export const SOCIAL_LINKS = [
     href: 'https://leetcode.com/u/preethi_1801',
   },
 ];
+
+export const ABOUT_DATA = {
+  heading: 'A little about me.',
+  paragraphs: [
+    "I'm Preethi R, a B.Tech Artificial Intelligence and Data Science student at V.S.B. Engineering College, Karur.",
+    'I have a strong interest in Human-Centered Artificial Intelligence, Machine Learning and Human-AI Interaction.',
+    'I enjoy developing intelligent applications, exploring new technologies and creating practical solutions for real-world problems.',
+    'My goal is to grow as a software developer and AI professional while continuously improving my technical and problem-solving skills.',
+  ],
+  highlights: [
+    {
+      label: 'EDUCATION',
+      value: 'B.Tech Artificial Intelligence and Data Science.',
+    },
+    {
+      label: 'INTERESTS',
+      value:
+        'Artificial Intelligence, Machine Learning, Software Development and Data Analytics.',
+    },
+    {
+      label: 'CAREER GOAL',
+      value: 'Building intelligent and useful technology solutions.',
+    },
+  ],
+};
