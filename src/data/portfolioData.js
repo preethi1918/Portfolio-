@@ -245,3 +245,79 @@ export const EXPERIENCE_DATA = {
     },
   ],
 };
+
+export const ACHIEVEMENTS_DATA = {
+  heading: 'Milestones and achievements.',
+  items: [
+    {
+      id: 'e-mobility-hackathon',
+      index: '01',
+      event: 'E-Mobility Hackathon',
+      achievement: 'Overall Runner Up.',
+      details: [
+        { label: 'Project', value: 'ZepGO – EV Smart App.' },
+        { label: 'Prize', value: '₹10,000 cash prize.' },
+      ],
+      featured: true,
+    },
+    {
+      id: 'think-big-paper',
+      index: '02',
+      event: 'Think Big Paper Presentation',
+      achievement: 'First Prize.',
+      details: [{ label: 'Topic', value: 'AI Powered Smart Navigation.' }],
+      featured: false,
+    },
+    {
+      id: 'innovision-2026',
+      index: '03',
+      event: 'Innovision 2026 Paper Presentation',
+      achievement: 'Second Prize.',
+      details: [{ label: 'Topic', value: 'AI.' }],
+      featured: false,
+    },
+  ],
+};
+
+export const CERTIFICATIONS_LIST = [
+  {
+    id: 'nptel-cloud-computing',
+    index: '01',
+    title: 'NPTEL – Cloud Computing.',
+    detail: 'Elite Certification – 70%.',
+    image: {
+      src: '',
+      alt: 'NPTEL Cloud Computing Elite Certification',
+    },
+  },
+  {
+    id: 'iot-future-skills',
+    index: '02',
+    title: 'Internet of Things – Future Skills.',
+    detail: 'Certification',
+    image: {
+      src: '',
+      alt: 'Internet of Things Future Skills Certificate',
+    },
+  },
+  {
+    id: 'smartbridge-internship',
+    index: '03',
+    title: 'SmartBridge Internship.',
+    detail: 'National Internship Program sponsored by Pega.',
+    image: {
+      src: '',
+      alt: 'SmartBridge National Internship Program Certificate',
+    },
+  },
+  {
+    id: 'infosys-python-ds',
+    index: '04',
+    title: 'Infosys Springboard – Python for Data Science.',
+    detail: 'Certification',
+    image: {
+      src: '',
+      alt: 'Infosys Springboard Python for Data Science Certificate',
+    },
+  },
+];
