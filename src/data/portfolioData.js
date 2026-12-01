@@ -150,3 +150,66 @@ export const SKILL_CATEGORIES = [
     items: ['Leadership', 'Adaptability', 'Problem-Solving', 'Team Collaboration'],
   },
 ];
+
+export const PROJECTS_DATA = {
+  heading: "Some things I've built.",
+  subtitle: 'Exploring ideas and turning them into practical technology solutions.',
+  items: [
+    {
+      id: 'farm-twin-ai',
+      number: '01',
+      title: 'FARM TWIN AI',
+      category: 'Digital Agriculture Platform',
+      description:
+        'An AI-powered digital agriculture platform designed to support farmers through crop prediction, plant disease detection, smart irrigation, crop recommendations and profit estimation using agricultural and environmental data.',
+      technologies: ['Python', 'React.js', 'Java', 'Spring Boot', 'FastAPI', 'H2 Database'],
+      githubUrl: 'https://github.com/preethi1918',
+      liveUrl: '',
+      image: {
+        src: '',
+        alt: 'FARM TWIN AI digital agriculture platform interface preview',
+        subtitle: 'Crop Prediction · Disease Detection · Smart Irrigation',
+      },
+    },
+    {
+      id: 'zepgo',
+      number: '02',
+      title: 'ZepGO',
+      category: 'AI-Powered EV Navigation Platform',
+      description:
+        'An AI-powered EV navigation platform that predicts vehicle range using battery level, traffic, weather and road conditions. It recommends optimal charging stations based on availability, cost and estimated arrival battery.',
+      technologies: [
+        'React.js',
+        'Python',
+        'FastAPI',
+        'Firebase',
+        'Gemini API',
+        'Google Maps API',
+        'Scikit-learn',
+      ],
+      githubUrl: 'https://github.com/preethi1918',
+      liveUrl: '',
+      image: {
+        src: '',
+        alt: 'ZepGO EV navigation and range prediction platform preview',
+        subtitle: 'Range Prediction · Optimal Charging Recommendation',
+      },
+    },
+    {
+      id: 'swiggy-review-intelligence',
+      number: '03',
+      title: 'SWIGGY REVIEW INTELLIGENCE',
+      category: 'NLP & Retrieval-Based Analytics',
+      description:
+        'An AI-based customer review intelligence platform that analyzes customer feedback, identifies sentiment and extracts useful business insights using natural language processing and retrieval-based AI.',
+      technologies: ['Python', 'Streamlit', 'NLP', 'FAISS', 'Sentence Transformers'],
+      githubUrl: 'https://github.com/preethi1918',
+      liveUrl: '',
+      image: {
+        src: '',
+        alt: 'Swiggy Review Intelligence sentiment and insight analytics preview',
+        subtitle: 'Sentiment Analysis · FAISS Retrieval Insights',
+      },
+    },
+  ],
+};
