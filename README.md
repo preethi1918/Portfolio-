@@ -1,163 +1,61 @@
-# ✨ Preethi R – Personal Portfolio
+# PREETHI. — Personal Portfolio Website
 
-A modern, responsive personal portfolio website designed to showcase my professional profile, technical skills, projects, internships, achievements, and certifications.
+Personal portfolio frontend for **Preethi R**, B.Tech Artificial Intelligence and Data Science student at V.S.B. Engineering College, Karur. Built with React, Vite, Tailwind CSS, and Lucide React in a pastel blue (`#F3F7FC`, `#DCEBFA`, `#EAF2FB`) and dark navy (`#142D4E`) editorial theme.
 
-Built with a clean **Pastel Blue and Dark Navy Blue** theme, elegant typography, and a minimalist UI design to create a professional digital identity.
+Repository: [https://github.com/preethi1918/Portfolio-](https://github.com/preethi1918/Portfolio-)
 
-## 🌐 About the Project
-
-This portfolio serves as my personal space on the web, where I showcase my journey as an Artificial Intelligence and Data Science student.
-
-It highlights my interest in Artificial Intelligence, Machine Learning, Software Development, and Data Analytics through my academic projects and technical experiences.
-
-## 🎨 Design Highlights
-
-- Minimalist and modern UI design
-- Pastel blue and dark navy color palette
-- Elegant typography and clean layouts
-- Interactive project showcase
-- Smooth scrolling and subtle animations
-- Fully responsive design
-- User-friendly navigation
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| React.js | Frontend development |
-| Vite | Development and build tool |
-| JavaScript | Website functionality |
-| Tailwind CSS | Styling and responsive design |
-| HTML5 | Website structure |
-| CSS3 | Custom styling |
-| Lucide React | Icons |
-
-## 📌 Website Sections
-
-- **Home:** Personal introduction and professional profile.
-- **About Me:** Education, interests, and career goals.
-- **Education:** Academic background and qualifications.
-- **Skills:** Programming, databases, frameworks, and tools.
-- **Projects:** Featured academic and technical projects.
-- **Experience:** Internship experience.
-- **Achievements:** Hackathons and paper presentation awards.
-- **Certifications:** Technical courses and certifications.
-- **Contact:** Contact information and contact form.
-
-## 🚀 Featured Projects
-
-### 1. Farm Twin AI
-An AI-powered digital agriculture platform designed for crop prediction, plant disease detection, smart irrigation, crop recommendation, and profit estimation.
-
-**Technologies:** Python, React.js, Java, Spring Boot, FastAPI, H2 Database.
-
-### 2. ZepGO
-An AI-powered EV navigation platform that predicts vehicle range using battery level, traffic, weather, and road conditions. It recommends optimal charging stations based on availability, cost, and estimated arrival battery.
-
-**Technologies:** React.js, Python, FastAPI, Firebase, Gemini API, Google Maps API, Scikit-learn.
-
-### 3. Swiggy Review Intelligence
-An AI-powered customer review intelligence platform that analyzes customer feedback, identifies sentiment, and generates useful business insights.
-
-**Technologies:** Python, Streamlit, NLP, FAISS, Sentence Transformers.
-
-## 💻 Installation and Setup
-
-Follow these steps to run the project locally.
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/preethi1918/personal-portfolio.git
-```
-
-**2. Navigate to the project directory**
-
-```bash
-cd personal-portfolio
-```
-
-**3. Install dependencies**
-
-```bash
-npm install
-```
-
-**4. Start the development server**
-
-```bash
-npm run dev
-```
-
-**5. Open in browser**
+## Project Structure
 
 ```text
-http://localhost:5173
-```
-
-## 📂 Project Structure
-
-```text
-personal-portfolio/
-│
 ├── public/
 │   ├── images/
+│   │   └── preethi-portrait.jpg
+│   ├── favicon.svg
 │   └── preethi-resume.pdf
-│
 ├── src/
 │   ├── assets/
+│   │   └── images/
+│   │       ├── certificates/
+│   │       └── projects/
 │   ├── components/
+│   │   ├── layout/Container.jsx
+│   │   ├── ui/
 │   │   ├── Navbar.jsx
 │   │   ├── Hero.jsx
 │   │   ├── About.jsx
 │   │   ├── Education.jsx
 │   │   ├── Skills.jsx
 │   │   ├── Projects.jsx
+│   │   ├── ProjectModal.jsx
 │   │   ├── Experience.jsx
 │   │   ├── Achievements.jsx
 │   │   ├── Certifications.jsx
 │   │   ├── Contact.jsx
 │   │   └── Footer.jsx
-│   │
-│   ├── data/
+│   ├── data/portfolioData.js
+│   ├── utils/contactValidation.js
 │   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-│
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
 ├── index.html
 ├── package.json
-└── README.md
+├── tailwind.config.js
+├── vercel.json
+└── vite.config.js
 ```
 
-## 🏆 Achievements
+## Local Development
 
-- E-Mobility Hackathon – Overall Runner Up.
-- Think Big Paper Presentation – First Prize.
-- Innovision 2026 – Second Prize.
+```bash
+npm install
+npm run dev
+```
 
-## 📬 Connect With Me
-
-- **GitHub:** [preethi1918](https://github.com/preethi1918)
-- **LinkedIn:** [Preethi Ravi](https://linkedin.com/in/preethi-ravi-6-bb558332)
-- **LeetCode:** [preethi_1801](https://leetcode.com/u/preethi_1801)
-- **Email:** preethiravi981@gmail.com
-
-## 🚀 Deployment
-
-The portfolio can be deployed using [Vercel](https://vercel.com/).
-
-Build the production version:
+## Production Build & Deployment
 
 ```bash
 npm run build
 ```
 
-## 📄 License
-
-This project is created for personal portfolio and educational purposes.
-
----
-
-**Designed and developed by Preethi R**
-
-*"Building intelligent solutions for real-world problems."* 💙
+Deploy directly to Vercel using [vercel.json](./vercel.json) (`npm run build` -> `dist`).
