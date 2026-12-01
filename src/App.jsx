@@ -1,22 +1,17 @@
 import React from 'react';
+import Navbar from './components/Navbar';
 import Container from './components/layout/Container';
-import Button from './components/ui/Button';
 
 export function App() {
   return (
-    <main className="min-h-screen py-16">
-      <Container>
-        <h1 className="text-3xl font-semibold">Preethi R — Portfolio Foundation</h1>
-        <p className="mt-3 text-base">
-          Reusable React, Vite, and Tailwind CSS architecture initialized.
-        </p>
-        <div className="mt-6">
-          <Button variant="primary" size="md">
-            Foundation Ready
-          </Button>
-        </div>
-      </Container>
-    </main>
+    <div className="min-h-screen bg-canvas text-ink flex flex-col">
+      <Navbar />
+      <main id="home" className="flex-1 py-16">
+        <Container>
+          <h1 className="font-serif text-h1 text-navy">Preethi R — Portfolio</h1>
+        </Container>
+      </main>
+    </div>
   );
 }
 
