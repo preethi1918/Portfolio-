@@ -13,7 +13,7 @@ import Footer from './components/Footer';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-canvas text-ink flex flex-col">
+    <div className="min-h-screen overflow-x-clip bg-canvas text-ink flex flex-col">
       <Navbar />
       <main className="flex-1">
         <Hero />

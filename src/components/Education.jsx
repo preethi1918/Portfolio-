@@ -45,14 +45,14 @@ export function Education() {
                   </span>
 
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex min-w-0 items-center gap-2.5">
                       <GraduationCap
                         size={18}
                         strokeWidth={1.75}
                         className="shrink-0 text-secondary-blue"
                         aria-hidden="true"
                       />
-                      <h3 className="font-serif text-xl sm:text-2xl font-medium text-navy">
+                      <h3 className="break-words font-serif text-xl sm:text-2xl font-medium text-navy">
                         {item.institution}
                       </h3>
                     </div>
