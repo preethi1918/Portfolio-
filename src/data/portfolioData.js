@@ -213,3 +213,35 @@ export const PROJECTS_DATA = {
     },
   ],
 };
+
+export const EXPERIENCE_DATA = {
+  heading: "Where I've gained experience.",
+  items: [
+    {
+      id: 'infosys-springboard',
+      index: '01',
+      company: 'Infosys Springboard',
+      role: 'Software Development Intern',
+      duration: 'January 2026 – March 2026',
+      description:
+        'Worked on frontend performance testing, market trend analysis and consumer sentiment analysis using AI and data analytics techniques.',
+    },
+    {
+      id: 'vdart-academy',
+      index: '02',
+      company: 'VDart Academy',
+      role: 'Data Analytics Intern',
+      duration: 'June 2026 – July 2026',
+      description:
+        'Worked with Python, SQL and Excel for data cleaning and exploratory data analysis. Developed interactive Power BI dashboards to identify trends and support data-driven decisions.',
+    },
+    {
+      id: 'smartbridge',
+      index: '03',
+      company: 'SmartBridge',
+      role: 'National Internship Program sponsored by Pega.',
+      duration: '',
+      description: '',
+    },
+  ],
+};
