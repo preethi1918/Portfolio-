@@ -9,6 +9,7 @@ import Experience from './components/Experience';
 import Achievements from './components/Achievements';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
+import Footer from './components/Footer';
 
 export function App() {
   return (
@@ -25,6 +26,7 @@ export function App() {
         <Certifications />
         <Contact />
       </main>
+      <Footer />
     </div>
   );
 }
