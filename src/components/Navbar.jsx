@@ -5,11 +5,12 @@ import Button from './ui/Button';
 import { BRAND, NAV_LINKS } from '../data/portfolioData';
 
 /**
- * Sticky editorial navigation bar with active section indicator and mobile menu.
+ * Sticky dark navigation bar following the 3-zone Top Bar Contract:
+ * single-line wordmark, 5 single-line nav links, and 1 primary action.
  */
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeId, setActiveId] = useState('home');
+  const [activeId, setActiveId] = useState('about');
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -44,62 +45,55 @@ export function Navbar() {
   const closeMenu = () => setMobileOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-canvas/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-border bg-canvas/90 backdrop-blur-md">
       <Container>
-        <div className="flex h-18 items-center justify-between gap-4">
-          {/* Brand Wordmark */}
+        <div className="flex h-16 sm:h-18 items-center justify-between gap-8">
+          {/* Zone 1: Single-line Wordmark */}
           <a
             href="#home"
             onClick={closeMenu}
-            className="inline-flex items-baseline rounded-sm font-serif text-2xl font-semibold tracking-[-0.02em] text-navy transition-colors duration-200 hover:text-secondary-blue"
+            className="inline-flex items-baseline whitespace-nowrap shrink-0 rounded-sm font-display text-xl sm:text-2xl font-bold tracking-[-0.03em] text-ink transition-colors duration-200 hover:text-white"
           >
             <span>{BRAND.mark}</span>
-            <span className="text-secondary-blue">.</span>
+            <span className="text-cyan">.</span>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Primary" className="hidden items-center gap-5 lg:gap-7 lg:flex">
-            <ul className="flex items-center gap-5 xl:gap-7">
-              {NAV_LINKS.map((item) => {
-                const isActive = activeId === item.id;
-                return (
-                  <li key={item.id}>
-                    <a
-                      href={item.href}
-                      className={[
-                        'relative py-1.5 text-sm transition-colors duration-200',
-                        isActive
-                          ? 'font-semibold text-navy'
-                          : 'font-medium text-secondary hover:text-navy',
-                      ].join(' ')}
-                    >
-                      <span>{item.label}</span>
-                      {isActive && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-secondary-blue"
-                        />
-                      )}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <Button href="#contact" variant="primary" size="sm">
-              Let&apos;s Talk
-            </Button>
+          {/* Zone 2: 5 Concise Single-Line Navigation Links */}
+          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+            {NAV_LINKS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  className={[
+                    'relative py-1.5 text-sm whitespace-nowrap shrink-0 transition-colors duration-200',
+                    isActive
+                      ? 'font-semibold text-white'
+                      : 'font-medium text-secondary hover:text-ink',
+                  ].join(' ')}
+                >
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-cyan"
+                    />
+                  )}
+                </a>
+              );
+            })}
           </nav>
 
-          {/* Tablet/Mobile Right Actions */}
-          <div className="flex items-center gap-3 lg:hidden">
+          {/* Zone 3: Primary Action & Mobile Drawer Trigger */}
+          <div className="flex items-center gap-3 shrink-0">
             <Button
               href="#contact"
               variant="primary"
               size="sm"
               className="hidden sm:inline-flex"
             >
-              Let&apos;s Talk
+              Contact Me
             </Button>
 
             <button
@@ -108,7 +102,7 @@ export function Navbar() {
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-navy transition-colors duration-200 hover:border-secondary-blue hover:bg-light-blue"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-ink transition-colors duration-200 hover:border-cyan/60 hover:bg-surface-hover lg:hidden"
             >
               {mobileOpen ? <X size={20} strokeWidth={1.75} /> : <Menu size={20} strokeWidth={1.75} />}
             </button>
@@ -121,7 +115,7 @@ export function Navbar() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile"
-          className="border-t border-border bg-surface lg:hidden"
+          className="border-t border-border bg-elevated lg:hidden"
         >
           <Container className="py-5">
             <ul className="divide-y divide-border border-y border-border">
@@ -134,12 +128,12 @@ export function Navbar() {
                       onClick={closeMenu}
                       className={[
                         'flex items-center justify-between py-3.5 text-[0.9375rem] transition-colors duration-200',
-                        isActive ? 'font-semibold text-navy' : 'text-ink hover:text-secondary-blue',
+                        isActive ? 'font-semibold text-cyan' : 'text-ink hover:text-white',
                       ].join(' ')}
                     >
                       <span>{item.label}</span>
                       {isActive && (
-                        <span className="h-2 w-2 rounded-full bg-secondary-blue" aria-hidden="true" />
+                        <span className="font-mono text-xs text-cyan">Active</span>
                       )}
                     </a>
                   </li>
@@ -147,9 +141,15 @@ export function Navbar() {
               })}
             </ul>
 
-            <div className="mt-4 flex justify-end">
-              <Button href="#contact" variant="primary" size="md" onClick={closeMenu} className="w-full sm:w-auto">
-                Let&apos;s Talk
+            <div className="mt-4">
+              <Button
+                href="#contact"
+                variant="primary"
+                size="md"
+                onClick={closeMenu}
+                className="w-full"
+              >
+                Contact Me
               </Button>
             </div>
           </Container>

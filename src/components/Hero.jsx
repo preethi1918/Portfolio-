@@ -1,5 +1,14 @@
-import React from 'react';
-import { ArrowRight, ArrowUpRight, Briefcase, Code2, Download, FolderGit2, MapPin } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  Code2,
+  Download,
+  FolderGit2,
+  GraduationCap,
+  MapPin,
+} from 'lucide-react';
 import Container from './layout/Container';
 import Button from './ui/Button';
 import Reveal from './ui/Reveal';
@@ -12,157 +21,178 @@ const SOCIAL_ICON_MAP = {
 };
 
 /**
- * Reference-inspired two-column editorial Hero with circular portrait,
- * pastel blue backdrop, floating exploration card, and minimal social strip.
+ * Dark-theme asymmetric two-column Hero with electric blue & cyan accents,
+ * geometric-circular portrait with subtle cyan glow, and academic profile block.
  */
 export function Hero() {
+  const [portraitFailed, setPortraitFailed] = useState(false);
+
   const {
-    eyebrow,
-    greetingPrefix,
     name,
-    title,
+    role,
+    headline,
     description,
     location,
     portrait,
-    floatingCard,
+    academicProfile,
     resume,
   } = HERO_DATA;
 
   return (
-    <section id="home" className="scroll-mt-18 bg-canvas pt-12 pb-14 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20">
+    <section
+      id="home"
+      className="scroll-mt-18 bg-canvas pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-18 lg:pb-24"
+    >
       <Container>
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Left Column */}
           <div className="lg:col-span-7">
             <Reveal immediate delay={0}>
-              <p className="inline-flex items-center gap-2 rounded-sm bg-pastel/80 px-3 py-1.5 text-eyebrow font-semibold uppercase text-navy">
-                {eyebrow}
-              </p>
-            </Reveal>
-
-            <Reveal immediate delay={70}>
-              <h1 className="mt-6 font-serif text-display font-medium text-ink">
-                {greetingPrefix}{' '}
-                <span className="text-navy">
-                  {name}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs font-medium tracking-[0.14em] text-ink">
+                <span>{name}</span>
+                <span aria-hidden="true" className="text-border">
+                  ·
                 </span>
-              </h1>
-              <p className="mt-3 font-sans text-lg sm:text-xl font-medium text-secondary-blue">
-                {title}
-              </p>
+                <span className="text-cyan">{role}</span>
+              </div>
             </Reveal>
 
-            <Reveal immediate delay={140}>
-              <p className="mt-5 max-w-prose text-lead text-secondary">
+            <Reveal immediate delay={60}>
+              <h1 className="mt-5 max-w-2xl font-display text-display font-bold text-ink">
+                {headline}
+              </h1>
+            </Reveal>
+
+            <Reveal immediate delay={120}>
+              <p className="mt-6 max-w-prose text-lead text-secondary">
                 {description}
               </p>
             </Reveal>
 
-            <Reveal immediate delay={210}>
+            <Reveal immediate delay={180}>
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Button href="#projects" variant="primary" size="lg" iconRight={ArrowRight}>
-                  View My Work
-                </Button>
-                <Button href="#about" variant="secondary" size="lg">
-                  About Me
+                  Explore My Work
                 </Button>
                 <Button
                   href={resume.url}
                   download={resume.filename}
-                  variant="link"
+                  variant="secondary"
+                  size="lg"
                   iconLeft={Download}
-                  className="ml-1 py-2"
                 >
                   {resume.label}
                 </Button>
               </div>
+            </Reveal>
 
-              <div className="mt-7 inline-flex items-center gap-2 text-sm text-secondary">
-                <MapPin size={16} strokeWidth={1.75} className="text-secondary-blue" aria-hidden="true" />
-                <span>{location}</span>
+            <Reveal immediate delay={230}>
+              <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <ul className="flex flex-wrap items-center gap-x-7 gap-y-3" aria-label="Developer profiles">
+                  {SOCIAL_LINKS.map((item) => {
+                    const Icon = SOCIAL_ICON_MAP[item.id] || ArrowUpRight;
+                    return (
+                      <li key={item.id}>
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors duration-200 hover:text-cyan"
+                        >
+                          <Icon
+                            size={16}
+                            strokeWidth={1.75}
+                            className="text-secondary transition-colors duration-200 group-hover:text-cyan"
+                            aria-hidden="true"
+                          />
+                          <span>{item.label}</span>
+                          <ArrowUpRight
+                            size={14}
+                            strokeWidth={1.75}
+                            className="text-secondary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <div className="inline-flex items-center gap-2 text-sm text-secondary whitespace-nowrap shrink-0">
+                  <MapPin size={15} strokeWidth={1.75} className="text-cyan" aria-hidden="true" />
+                  <span>{location}</span>
+                </div>
               </div>
             </Reveal>
           </div>
 
-          {/* Right Column: Circular Portrait with Pastel Blue Backdrop & Floating Card */}
+          {/* Right Column: Circular Portrait with Subtle Cyan Glow & Geometric Framing */}
           <div className="lg:col-span-5">
-            <Reveal immediate delay={150}>
-              <div className="relative mx-auto max-w-[23rem] sm:max-w-[25rem] pb-10 sm:pb-8">
-                {/* Soft Pastel Blue Circular Backdrop */}
+            <Reveal immediate delay={140}>
+              <div className="relative mx-auto max-w-[24rem]">
+                {/* Geometric Corner Frames */}
                 <div
                   aria-hidden="true"
-                  className="mx-auto aspect-square w-full rounded-full bg-pastel p-4 sm:p-5"
-                >
-                  <div className="h-full w-full overflow-hidden rounded-full border-4 border-surface bg-light-blue shadow-card">
-                    <img
-                      src={portrait.src}
-                      alt={portrait.alt}
-                      decoding="async"
-                      fetchPriority="high"
-                      className="h-full w-full object-cover object-[50%_15%] transition-transform duration-500 hover:scale-[1.02]"
-                    />
+                  className="pointer-events-none absolute -right-3 -top-3 h-24 w-24 rounded-full border border-cyan/25 bg-electric/5"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-3 top-14 h-12 w-12 rounded-md border border-border bg-surface/60"
+                />
+
+                {/* Portrait with Subtle Cyan Glow */}
+                <div className="portrait-glow-ring relative mx-auto aspect-square w-full max-w-[20.5rem] rounded-full border border-cyan/30 bg-surface p-3.5 sm:p-4">
+                  <div className="h-full w-full overflow-hidden rounded-full border border-border bg-elevated">
+                    {!portraitFailed ? (
+                      <img
+                        src={portrait.src}
+                        alt={portrait.alt}
+                        decoding="async"
+                        fetchPriority="high"
+                        referrerPolicy="no-referrer"
+                        onError={() => setPortraitFailed(true)}
+                        className="h-full w-full object-cover object-[50%_15%] transition-transform duration-500 hover:scale-[1.02]"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center bg-surface p-6 text-center">
+                        <span className="font-display text-4xl font-bold text-cyan">PR</span>
+                        <span className="mt-2 font-mono text-xs text-secondary">
+                          {name}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                {/* Floating Information Card */}
+                {/* Small Professional Information Element */}
                 <aside
-                  aria-label="Current exploration focus"
-                  className="hero-float-card relative -mt-10 mx-4 rounded-md border border-border bg-surface p-4 sm:absolute sm:bottom-0 sm:left-0 sm:right-8 sm:mx-0 sm:mt-0 sm:p-5 shadow-float"
+                  aria-label="Academic profile summary"
+                  className="relative mt-5 rounded-lg border border-border bg-surface p-5 shadow-card"
                 >
-                  <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-secondary-blue">
-                    {floatingCard.heading}
+                  <div className="flex items-center justify-between gap-3 border-b border-border pb-3">
+                    <span className="inline-flex items-center gap-2 text-caption font-semibold text-ink">
+                      <GraduationCap size={16} strokeWidth={1.75} className="text-cyan" aria-hidden="true" />
+                      <span>{academicProfile.heading}</span>
+                    </span>
+                    <span className="font-mono text-xs font-medium tabular-nums text-cyan">
+                      {academicProfile.timeline}
+                    </span>
+                  </div>
+
+                  <p className="mt-3 font-display text-lg font-semibold leading-snug text-ink">
+                    {academicProfile.degree}
                   </p>
-                  <p className="mt-1.5 text-sm font-medium leading-snug text-navy">
-                    {floatingCard.content}
+                  <p className="mt-1 text-sm text-secondary">
+                    {academicProfile.institution}
+                  </p>
+                  <p className="mt-2 text-caption text-secondary">
+                    {academicProfile.focus}
                   </p>
                 </aside>
               </div>
             </Reveal>
           </div>
         </div>
-
-        {/* Minimal Horizontal Social Profile Strip */}
-        <Reveal immediate delay={260}>
-          <div className="mt-12 border-t border-border pt-7 sm:mt-16">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <span className="text-eyebrow font-semibold uppercase text-secondary">
-                Profiles
-              </span>
-
-              <ul className="flex flex-wrap items-center gap-x-8 gap-y-3">
-                {SOCIAL_LINKS.map((item) => {
-                  const Icon = SOCIAL_ICON_MAP[item.id] || ArrowUpRight;
-                  return (
-                    <li key={item.id}>
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors duration-200 hover:text-navy"
-                      >
-                        <Icon
-                          size={16}
-                          strokeWidth={1.75}
-                          className="text-secondary-blue transition-colors duration-200 group-hover:text-navy"
-                          aria-hidden="true"
-                        />
-                        <span className="border-b border-transparent pb-0.5 transition-colors duration-200 group-hover:border-secondary-blue">
-                          {item.label}
-                        </span>
-                        <ArrowUpRight
-                          size={14}
-                          strokeWidth={1.75}
-                          className="text-secondary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-navy"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
-        </Reveal>
       </Container>
     </section>
   );

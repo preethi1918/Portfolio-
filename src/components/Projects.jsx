@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, ExternalLink, FolderGit2 } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, FolderGit2, Layers } from 'lucide-react';
 import Container from './layout/Container';
 import Button from './ui/Button';
 import Reveal from './ui/Reveal';
@@ -7,7 +7,47 @@ import ProjectModal from './ProjectModal';
 import { PROJECTS_DATA } from '../data/portfolioData';
 
 /**
- * Alternating image-based editorial project gallery on white cards.
+ * Resilient dark-mode project preview frame with graceful fallback.
+ */
+function ProjectPreviewMedia({ project }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (project.image?.src && !imgFailed) {
+    return (
+      <img
+        src={project.image.src}
+        alt={project.image.alt}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onError={() => setImgFailed(true)}
+        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.025]"
+      />
+    );
+  }
+
+  return (
+    <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-surface via-elevated to-canvas p-6">
+      <div className="flex items-center justify-between font-mono text-xs text-cyan">
+        <span>Project {project.number}</span>
+        <Layers size={16} strokeWidth={1.75} aria-hidden="true" />
+      </div>
+      <div className="my-auto py-4 text-center">
+        <p className="font-display text-2xl sm:text-3xl font-bold text-ink">
+          {project.title}
+        </p>
+        <p className="mt-2 text-caption text-secondary">{project.image?.subtitle}</p>
+      </div>
+      <div className="border-t border-border pt-3 font-mono text-xs text-secondary">
+        {project.technologies.slice(0, 4).join(' · ')}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Dark-theme asymmetric project showcase with large previews, subtle hover glow,
+ * unboxed technology metadata, GitHub link, and conditional Live Demo link.
  */
 export function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -18,10 +58,10 @@ export function Projects() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-6">
             <Reveal>
-              <p className="text-eyebrow font-semibold uppercase text-secondary-blue">
-                Projects
+              <p className="font-mono text-eyebrow font-medium uppercase text-cyan">
+                Project Showcase
               </p>
-              <h2 className="mt-3 font-serif text-h1 font-medium text-navy">
+              <h2 className="mt-3 font-display text-h1 font-bold text-ink">
                 {PROJECTS_DATA.heading}
               </h2>
             </Reveal>
@@ -36,17 +76,19 @@ export function Projects() {
           </div>
         </div>
 
-        <div className="mt-12 space-y-10 sm:space-y-12">
+        <div className="mt-12 space-y-10 sm:space-y-14">
           {PROJECTS_DATA.items.map((project, idx) => {
-            const isReversed = idx % 2 === 1;
+            const isLead = idx === 0;
+            const isReversed = idx === 1;
 
             return (
               <Reveal key={project.id} delay={idx * 60}>
-                <article className="group grid grid-cols-1 overflow-hidden rounded-lg border border-border bg-surface shadow-card transition-colors duration-200 hover:border-secondary-blue lg:grid-cols-12">
-                  {/* Large Visual Preview Side */}
+                <article className="group grid grid-cols-1 overflow-hidden rounded-lg border border-border bg-surface shadow-card transition-all duration-300 hover:border-cyan/45 hover:shadow-glow-cyan lg:grid-cols-12">
+                  {/* Large Project Preview Side */}
                   <div
                     className={[
-                      'bg-light-blue p-4 sm:p-6 lg:col-span-6',
+                      'bg-elevated p-4 sm:p-6',
+                      isLead ? 'lg:col-span-7' : 'lg:col-span-6',
                       isReversed ? 'lg:order-2' : 'lg:order-1',
                     ].join(' ')}
                   >
@@ -54,39 +96,10 @@ export function Projects() {
                       type="button"
                       onClick={() => setSelectedProject(project)}
                       aria-label={`Inspect ${project.title} project details`}
-                      className="block h-full w-full overflow-hidden rounded-md border border-border bg-canvas text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-blue focus-visible:ring-offset-2"
+                      className="block h-full w-full overflow-hidden rounded-md border border-border bg-canvas text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-elevated"
                     >
                       <div className="relative aspect-[16/10] w-full overflow-hidden">
-                        {project.image?.src ? (
-                          <img
-                            src={project.image.src}
-                            alt={project.image.alt}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-light-blue via-canvas to-pastel p-5 sm:p-7 transition-transform duration-500 group-hover:scale-[1.02]">
-                            <div className="flex items-center justify-between text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-secondary-blue">
-                              <span>Project {project.number}</span>
-                              <span>Preview Frame</span>
-                            </div>
-
-                            <div className="my-auto py-4 text-center">
-                              <p className="font-serif text-2xl sm:text-3xl font-medium tracking-[-0.01em] text-navy">
-                                {project.title}
-                              </p>
-                              <p className="mt-2 text-caption text-secondary">
-                                {project.image?.subtitle}
-                              </p>
-                            </div>
-
-                            <div className="flex items-center justify-between border-t border-border/70 pt-3 text-[0.6875rem] text-secondary">
-                              <span>{project.technologies.slice(0, 3).join(' · ')}</span>
-                              <span className="font-medium text-navy">16:10</span>
-                            </div>
-                          </div>
-                        )}
+                        <ProjectPreviewMedia project={project} />
                       </div>
                     </button>
                   </div>
@@ -94,17 +107,20 @@ export function Projects() {
                   {/* Editorial Project Copy Side */}
                   <div
                     className={[
-                      'flex flex-col justify-center p-6 sm:p-8 lg:col-span-6 lg:p-10',
+                      'flex flex-col justify-center p-6 sm:p-8 lg:p-10',
+                      isLead ? 'lg:col-span-5' : 'lg:col-span-6',
                       isReversed ? 'lg:order-1' : 'lg:order-2',
                     ].join(' ')}
                   >
-                    <div className="flex items-center gap-2.5 text-eyebrow font-semibold uppercase text-secondary-blue">
-                      <span className="tabular-nums text-navy">{project.number}</span>
-                      <span aria-hidden="true">/</span>
+                    <div className="flex items-center gap-2.5 font-mono text-xs font-medium text-cyan">
+                      <span className="tabular-nums text-ink">{project.number}</span>
+                      <span aria-hidden="true" className="text-border">
+                        /
+                      </span>
                       <span>{project.category}</span>
                     </div>
 
-                    <h3 className="mt-3 font-serif text-h2 sm:text-[1.875rem] font-medium text-navy transition-colors duration-200 group-hover:text-secondary-blue">
+                    <h3 className="mt-3 font-display text-h2 sm:text-[1.9rem] font-bold text-ink transition-colors duration-200 group-hover:text-white">
                       {project.title}
                     </h3>
 
@@ -112,28 +128,22 @@ export function Projects() {
                       {project.description}
                     </p>
 
-                    <ul
-                      className="mt-6 flex flex-wrap gap-2"
-                      aria-label={`${project.title} technologies`}
-                    >
-                      {project.technologies.map((tech) => (
-                        <li
-                          key={tech}
-                          className="rounded-md bg-pastel/75 px-3 py-1 text-caption font-medium text-navy"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
+                    {/* Unboxed Technology Stack */}
+                    <div className="mt-6 border-t border-border pt-4">
+                      <p className="font-mono text-xs leading-relaxed text-secondary">
+                        <span className="text-cyan">Stack: </span>
+                        {project.technologies.join(' · ')}
+                      </p>
+                    </div>
 
-                    <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <div className="mt-7 flex flex-wrap items-center gap-3">
                       <Button
                         variant="primary"
                         size="sm"
                         iconRight={ArrowUpRight}
                         onClick={() => setSelectedProject(project)}
                       >
-                        View Project
+                        Inspect Project
                       </Button>
 
                       {project.githubUrl && (

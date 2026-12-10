@@ -2,15 +2,15 @@ import React from 'react';
 
 const VARIANT_CLASSES = {
   primary:
-    'bg-navy text-surface border border-navy hover:bg-navy-hover hover:border-navy-hover',
+    'bg-electric text-white border border-electric hover:bg-electric-hover hover:border-electric-hover hover:shadow-glow-blue',
   secondary:
-    'bg-surface text-navy border border-border hover:border-secondary-blue hover:bg-light-blue',
+    'bg-surface text-ink border border-border hover:border-cyan/60 hover:bg-surface-hover hover:text-white',
   soft:
-    'bg-pastel text-navy border border-pastel hover:bg-secondary-blue hover:text-surface hover:border-secondary-blue',
+    'bg-electric/15 text-cyan border border-electric/30 hover:bg-electric hover:text-white hover:border-electric',
   ghost:
-    'bg-transparent text-navy border border-transparent hover:bg-light-blue',
+    'bg-transparent text-ink border border-transparent hover:bg-surface',
   link:
-    'bg-transparent text-navy border-b border-secondary-blue/50 rounded-none px-0 py-0.5 hover:text-secondary-blue hover:border-secondary-blue',
+    'bg-transparent text-cyan border-b border-cyan/40 rounded-none px-0 py-0.5 hover:text-white hover:border-cyan',
 };
 
 const SIZE_CLASSES = {
@@ -20,7 +20,7 @@ const SIZE_CLASSES = {
 };
 
 /**
- * Reusable button & link-button primitive in the pastel blue & dark navy theme.
+ * Reusable button & link-button primitive in the dark electric blue & cyan palette.
  */
 export function Button({
   children,
@@ -37,9 +37,9 @@ export function Button({
   const isLinkVariant = variant === 'link';
 
   const baseClasses = [
-    'inline-flex items-center justify-center font-medium tracking-[-0.005em]',
-    'transition-colors duration-200 select-none',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-blue focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
+    'inline-flex items-center justify-center whitespace-nowrap shrink-0 font-medium tracking-[-0.005em]',
+    'transition-all duration-200 select-none',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
     isLinkVariant ? '' : 'rounded-md',
     disabled ? 'opacity-50 pointer-events-none' : 'cursor-pointer',
     VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary,

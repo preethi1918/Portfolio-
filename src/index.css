@@ -3,15 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --color-canvas: #F3F7FC;
-  --color-pastel: #DCEBFA;
-  --color-light-blue: #EAF2FB;
-  --color-navy: #142D4E;
-  --color-secondary-blue: #7298C5;
-  --color-surface: #FFFFFF;
-  --color-ink: #26364A;
-  --color-secondary: #738196;
-  --color-border: #D8E3F0;
+  --color-canvas: #090D18;
+  --color-elevated: #111827;
+  --color-surface: #151E2E;
+  --color-electric: #2563EB;
+  --color-cyan: #38BDF8;
+  --color-ink: #E5E7EB;
+  --color-secondary: #94A3B8;
+  --color-border: #253247;
   --header-height: 4.5rem;
 }
 
@@ -21,8 +20,9 @@
     scroll-padding-top: var(--header-height);
     background-color: var(--color-canvas);
     color: var(--color-ink);
-    font-family: 'DM Sans', Inter, system-ui, -apple-system, sans-serif;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
     text-rendering: optimizeLegibility;
+    color-scheme: dark;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -56,7 +56,7 @@
   button:focus-visible,
   input:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--color-secondary-blue);
+    outline: 2px solid var(--color-cyan);
     outline-offset: 2px;
   }
 }
@@ -64,14 +64,14 @@
 @layer components {
   .reveal-base {
     transition:
-      opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
   }
 
   .reveal-hidden {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
 
   .reveal-visible {
@@ -79,20 +79,14 @@
     transform: translateY(0);
   }
 
-  .hero-float-card {
-    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 350ms ease;
-  }
-
-  .hero-float-card:hover {
-    transform: translateY(-3px);
+  .portrait-glow-ring {
+    box-shadow: 0 0 48px -14px rgba(56, 189, 248, 0.28);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .reveal-base,
     .reveal-hidden,
-    .reveal-visible,
-    .hero-float-card,
-    .hero-float-card:hover {
+    .reveal-visible {
       opacity: 1;
       transform: none;
       transition: none;

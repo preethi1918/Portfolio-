@@ -8,7 +8,9 @@ export default defineConfig({
   // Store Vite cache & lock files outside OneDrive to prevent Windows EPERM file-locking errors
   cacheDir: path.join(os.tmpdir(), 'vite-preethi-portfolio'),
   server: {
-    port: 5173,
+    host: '0.0.0.0',
+    port: 3000,
+    allowedHosts: true,
     strictPort: false,
   },
   build: {

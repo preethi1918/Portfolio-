@@ -1,13 +1,18 @@
-import React, { useEffect, useRef } from 'react';
-import { ExternalLink, FolderGit2, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ExternalLink, FolderGit2, Layers, X } from 'lucide-react';
 import Button from './ui/Button';
 
 /**
- * Accessible project inspection modal in the pastel blue & dark navy palette.
+ * Accessible dark-theme project inspection modal.
  */
 export function ProjectModal({ project, onClose }) {
   const closeButtonRef = useRef(null);
   const previousFocusRef = useRef(null);
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [project?.id]);
 
   useEffect(() => {
     if (!project) return undefined;
@@ -38,20 +43,22 @@ export function ProjectModal({ project, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy/40 p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/80 p-4 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-border bg-surface p-6 sm:p-8 shadow-float"
+        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-border bg-surface p-6 shadow-card sm:p-8"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
-          <div className="inline-flex items-center gap-2.5 text-eyebrow font-semibold uppercase text-secondary-blue">
-            <span className="tabular-nums text-navy">{project.number}</span>
-            <span aria-hidden="true">/</span>
+          <div className="inline-flex items-center gap-2.5 font-mono text-xs font-medium text-cyan">
+            <span className="tabular-nums text-ink">{project.number}</span>
+            <span aria-hidden="true" className="text-border">
+              /
+            </span>
             <span>{project.category}</span>
           </div>
 
@@ -60,65 +67,57 @@ export function ProjectModal({ project, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-canvas text-navy transition-colors duration-200 hover:border-secondary-blue hover:bg-pastel"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-canvas text-ink transition-colors duration-200 hover:border-cyan/60 hover:bg-surface-hover"
           >
             <X size={18} strokeWidth={1.75} />
           </button>
         </div>
 
-        <h3 id="project-modal-title" className="mt-5 font-serif text-h1 font-medium text-navy">
+        <h3 id="project-modal-title" className="mt-5 font-display text-h1 font-bold text-ink">
           {project.title}
         </h3>
 
-        <div className="mt-5 overflow-hidden rounded-md border border-border bg-light-blue">
+        <div className="mt-5 overflow-hidden rounded-md border border-border bg-elevated">
           <div className="aspect-[16/9] w-full overflow-hidden">
-            {project.image?.src ? (
+            {project.image?.src && !imgFailed ? (
               <img
                 src={project.image.src}
                 alt={project.image.alt}
                 loading="lazy"
                 decoding="async"
+                referrerPolicy="no-referrer"
+                onError={() => setImgFailed(true)}
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-light-blue to-pastel p-6">
-                <div className="flex items-center justify-between text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-secondary-blue">
+              <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-surface to-canvas p-6">
+                <div className="flex items-center justify-between font-mono text-xs text-cyan">
                   <span>Project {project.number}</span>
-                  <span>Screenshot Ready</span>
+                  <Layers size={16} strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div className="my-auto text-center">
-                  <p className="font-serif text-2xl sm:text-3xl font-medium text-navy">
+                  <p className="font-display text-2xl sm:text-3xl font-bold text-ink">
                     {project.title}
                   </p>
                   <p className="mt-1.5 text-caption text-secondary">
                     {project.image?.subtitle}
                   </p>
                 </div>
-                <div className="flex items-center justify-between text-[0.6875rem] text-secondary">
-                  <span>Add screenshot in portfolioData.js</span>
-                  <span>16:9</span>
+                <div className="font-mono text-xs text-secondary">
+                  {project.technologies.join(' · ')}
                 </div>
               </div>
             )}
           </div>
         </div>
 
-        <p className="mt-6 text-body leading-[1.7] text-ink">{project.description}</p>
+        <p className="mt-6 text-body leading-[1.7] text-ink/90">{project.description}</p>
 
         <div className="mt-6 border-t border-border pt-5">
-          <p className="text-eyebrow font-semibold uppercase text-secondary">
-            Technologies
+          <p className="font-mono text-xs font-medium text-cyan">Technologies Used</p>
+          <p className="mt-2 font-mono text-sm leading-relaxed text-ink">
+            {project.technologies.join(' · ')}
           </p>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
-              <li
-                key={tech}
-                className="rounded-md border border-border bg-light-blue px-3 py-1 text-caption font-medium text-navy"
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="mt-7 flex flex-wrap items-center gap-3.5 border-t border-border pt-5">
@@ -129,7 +128,7 @@ export function ProjectModal({ project, onClose }) {
               size="md"
               iconLeft={FolderGit2}
             >
-              GitHub
+              View on GitHub
             </Button>
           )}
           {project.liveUrl && (

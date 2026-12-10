@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Mail,
   MapPin,
-  Phone,
   Send,
 } from 'lucide-react';
 import Container from './layout/Container';
@@ -19,17 +18,17 @@ import {
 } from '../utils/contactValidation';
 
 const INPUT_BASE =
-  'w-full rounded-md border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-secondary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-secondary-blue/35';
+  'w-full rounded-md border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-secondary/70 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-cyan/35';
 
 /**
- * Contact section with direct details, social links, client-side form validation,
- * and an explicit frontend-only demonstration submission state.
+ * Dark-theme Contact section with email, location, developer profiles,
+ * and client-side form validation.
  */
 export function Contact() {
   const [values, setValues] = useState(INITIAL_CONTACT_VALUES);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
-  const [status, setStatus] = useState('idle'); // 'idle' | 'success' | 'error'
+  const [status, setStatus] = useState('idle');
   const [feedback, setFeedback] = useState('');
 
   const lastSignatureRef = useRef('');
@@ -88,7 +87,7 @@ export function Contact() {
     setErrors({});
     setStatus('success');
     setFeedback(
-      `Form validated (frontend demonstration). Email delivery requires a backend or email service—for direct inquiries, please email ${CONTACT_DATA.email}.`
+      `Message validated in demo preview mode. Because this portfolio is frontend-only, please email ${CONTACT_DATA.email} directly to send an inquiry.`
     );
   };
 
@@ -96,70 +95,49 @@ export function Contact() {
     <section id="contact" className="scroll-mt-18 bg-canvas py-18 sm:py-22 lg:py-26">
       <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column: Details & Social Links */}
+          {/* Left Column */}
           <div className="lg:col-span-5">
             <Reveal>
-              <p className="text-eyebrow font-semibold uppercase text-secondary-blue">
+              <p className="font-mono text-eyebrow font-medium uppercase text-cyan">
                 Contact
               </p>
-              <h2 className="mt-3 font-serif text-h1 font-medium text-navy max-w-md">
+              <h2 className="mt-3 max-w-md font-display text-h1 font-bold text-ink">
                 {CONTACT_DATA.heading}
               </h2>
               <p className="mt-4 max-w-md text-body leading-[1.7] text-secondary">
                 {CONTACT_DATA.description}
               </p>
 
-              <div className="mt-8 space-y-4 border-t border-border pt-6">
+              <div className="mt-8 space-y-5 border-t border-border pt-6">
                 <a
                   href={`mailto:${CONTACT_DATA.email}`}
-                  className="group flex items-start gap-3 text-sm text-ink transition-colors duration-200 hover:text-navy"
+                  className="group flex items-start gap-3.5 text-sm text-ink transition-colors duration-200 hover:text-cyan"
                 >
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-pastel text-navy">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-cyan transition-colors duration-200 group-hover:border-electric group-hover:bg-electric group-hover:text-white">
                     <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
                   </span>
                   <span>
-                    <span className="block text-caption uppercase tracking-[0.1em] text-secondary">
-                      Email
-                    </span>
-                    <span className="font-medium break-all text-navy group-hover:text-secondary-blue">
+                    <span className="block text-caption text-secondary">Email</span>
+                    <span className="font-medium break-all text-ink group-hover:text-cyan">
                       {CONTACT_DATA.email}
                     </span>
                   </span>
                 </a>
 
-                <a
-                  href={CONTACT_DATA.phoneHref}
-                  className="group flex items-start gap-3 text-sm text-ink transition-colors duration-200 hover:text-navy"
-                >
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-pastel text-navy">
-                    <Phone size={16} strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <span>
-                    <span className="block text-caption uppercase tracking-[0.1em] text-secondary">
-                      Phone
-                    </span>
-                    <span className="font-medium text-navy group-hover:text-secondary-blue">
-                      {CONTACT_DATA.phone}
-                    </span>
-                  </span>
-                </a>
-
-                <div className="flex items-start gap-3 text-sm text-ink">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-pastel text-navy">
+                <div className="flex items-start gap-3.5 text-sm text-ink">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-cyan">
                     <MapPin size={16} strokeWidth={1.75} aria-hidden="true" />
                   </span>
                   <span>
-                    <span className="block text-caption uppercase tracking-[0.1em] text-secondary">
-                      Location
-                    </span>
-                    <span className="font-medium text-navy">{CONTACT_DATA.location}</span>
+                    <span className="block text-caption text-secondary">Location</span>
+                    <span className="font-medium text-ink">{CONTACT_DATA.location}</span>
                   </span>
                 </div>
               </div>
 
               <div className="mt-8 border-t border-border pt-6">
-                <p className="text-eyebrow font-semibold uppercase text-secondary">
-                  Social Links
+                <p className="font-mono text-xs font-medium text-secondary">
+                  Connect Online
                 </p>
                 <div className="mt-3 flex flex-wrap gap-3">
                   {SOCIAL_LINKS.map((link) => (
@@ -168,7 +146,7 @@ export function Contact() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3.5 py-2 text-sm font-medium text-navy transition-colors duration-200 hover:border-secondary-blue hover:bg-light-blue"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3.5 py-2 text-sm font-medium text-ink whitespace-nowrap shrink-0 transition-colors duration-200 hover:border-cyan/60 hover:bg-surface-hover hover:text-cyan"
                     >
                       <span>{link.label}</span>
                       <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
@@ -179,26 +157,24 @@ export function Contact() {
             </Reveal>
           </div>
 
-          {/* Right Column: Frontend Validated Form */}
+          {/* Right Column: Validated Demo Form */}
           <div className="lg:col-span-7">
             <Reveal delay={80}>
               <form
                 noValidate
                 onSubmit={handleSubmit}
-                className="rounded-lg border border-border bg-surface p-6 sm:p-8 shadow-card"
+                className="rounded-lg border border-border bg-surface p-6 shadow-card sm:p-8"
               >
-                <div className="flex items-baseline justify-between border-b border-border pb-4">
-                  <p className="text-eyebrow font-semibold uppercase text-navy">
-                    Send a Message
-                  </p>
-                  <span className="text-caption text-secondary">Frontend Demo Form</span>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-4">
+                  <p className="font-display text-base font-semibold text-ink">Send a Message</p>
+                  <span className="font-mono text-xs text-secondary">Frontend Validation Demo</span>
                 </div>
 
                 <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="mb-1.5 block text-caption font-semibold uppercase tracking-[0.08em] text-navy"
+                      className="mb-1.5 block text-caption font-semibold text-ink"
                     >
                       Full Name
                     </label>
@@ -216,11 +192,11 @@ export function Contact() {
                       aria-describedby={errors.name ? 'contact-name-error' : undefined}
                       className={[
                         INPUT_BASE,
-                        errors.name ? 'border-[#A63A3A]' : 'border-border focus:border-secondary-blue',
+                        errors.name ? 'border-red-400/80' : 'border-border focus:border-cyan',
                       ].join(' ')}
                     />
                     {errors.name && (
-                      <p id="contact-name-error" role="alert" className="mt-1.5 text-caption text-[#A63A3A]">
+                      <p id="contact-name-error" role="alert" className="mt-1.5 text-caption text-red-400">
                         {errors.name}
                       </p>
                     )}
@@ -229,7 +205,7 @@ export function Contact() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="mb-1.5 block text-caption font-semibold uppercase tracking-[0.08em] text-navy"
+                      className="mb-1.5 block text-caption font-semibold text-ink"
                     >
                       Email Address
                     </label>
@@ -247,11 +223,11 @@ export function Contact() {
                       aria-describedby={errors.email ? 'contact-email-error' : undefined}
                       className={[
                         INPUT_BASE,
-                        errors.email ? 'border-[#A63A3A]' : 'border-border focus:border-secondary-blue',
+                        errors.email ? 'border-red-400/80' : 'border-border focus:border-cyan',
                       ].join(' ')}
                     />
                     {errors.email && (
-                      <p id="contact-email-error" role="alert" className="mt-1.5 text-caption text-[#A63A3A]">
+                      <p id="contact-email-error" role="alert" className="mt-1.5 text-caption text-red-400">
                         {errors.email}
                       </p>
                     )}
@@ -261,7 +237,7 @@ export function Contact() {
                 <div className="mt-5">
                   <label
                     htmlFor="contact-subject"
-                    className="mb-1.5 block text-caption font-semibold uppercase tracking-[0.08em] text-navy"
+                    className="mb-1.5 block text-caption font-semibold text-ink"
                   >
                     Subject
                   </label>
@@ -278,11 +254,11 @@ export function Contact() {
                     aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
                     className={[
                       INPUT_BASE,
-                      errors.subject ? 'border-[#A63A3A]' : 'border-border focus:border-secondary-blue',
+                      errors.subject ? 'border-red-400/80' : 'border-border focus:border-cyan',
                     ].join(' ')}
                   />
                   {errors.subject && (
-                    <p id="contact-subject-error" role="alert" className="mt-1.5 text-caption text-[#A63A3A]">
+                    <p id="contact-subject-error" role="alert" className="mt-1.5 text-caption text-red-400">
                       {errors.subject}
                     </p>
                   )}
@@ -291,7 +267,7 @@ export function Contact() {
                 <div className="mt-5">
                   <label
                     htmlFor="contact-message"
-                    className="mb-1.5 block text-caption font-semibold uppercase tracking-[0.08em] text-navy"
+                    className="mb-1.5 block text-caption font-semibold text-ink"
                   >
                     Message
                   </label>
@@ -308,12 +284,12 @@ export function Contact() {
                     aria-describedby={errors.message ? 'contact-message-error' : undefined}
                     className={[
                       INPUT_BASE,
-                      'resize-y min-h-[132px]',
-                      errors.message ? 'border-[#A63A3A]' : 'border-border focus:border-secondary-blue',
+                      'min-h-[132px] resize-y',
+                      errors.message ? 'border-red-400/80' : 'border-border focus:border-cyan',
                     ].join(' ')}
                   />
                   {errors.message && (
-                    <p id="contact-message-error" role="alert" className="mt-1.5 text-caption text-[#A63A3A]">
+                    <p id="contact-message-error" role="alert" className="mt-1.5 text-caption text-red-400">
                       {errors.message}
                     </p>
                   )}
@@ -325,22 +301,22 @@ export function Contact() {
                     className={[
                       'mt-5 flex items-start gap-2.5 rounded-md border px-4 py-3 text-sm',
                       status === 'success'
-                        ? 'border-secondary-blue/50 bg-light-blue text-navy'
-                        : 'border-[#A63A3A]/40 bg-[#FDF4F4] text-[#7D2B2B]',
+                        ? 'border-cyan/40 bg-electric/15 text-ink'
+                        : 'border-red-400/40 bg-red-950/40 text-red-200',
                     ].join(' ')}
                   >
                     {status === 'success' ? (
                       <CheckCircle2
                         size={17}
                         strokeWidth={1.75}
-                        className="mt-0.5 shrink-0 text-secondary-blue"
+                        className="mt-0.5 shrink-0 text-cyan"
                         aria-hidden="true"
                       />
                     ) : (
                       <AlertCircle
                         size={17}
                         strokeWidth={1.75}
-                        className="mt-0.5 shrink-0 text-[#A63A3A]"
+                        className="mt-0.5 shrink-0 text-red-400"
                         aria-hidden="true"
                       />
                     )}
@@ -350,11 +326,14 @@ export function Contact() {
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
                   <Button type="submit" variant="primary" size="lg" iconLeft={Send}>
-                    Send Message
+                    Validate &amp; Preview
                   </Button>
-                  <span className="text-caption text-secondary">
-                    Client-side validation active
-                  </span>
+                  <a
+                    href={`mailto:${CONTACT_DATA.email}`}
+                    className="text-caption font-medium text-cyan underline-offset-4 hover:text-white hover:underline"
+                  >
+                    Or email directly
+                  </a>
                 </div>
               </form>
             </Reveal>

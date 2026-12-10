@@ -5,7 +5,8 @@ import Reveal from './ui/Reveal';
 import { ACHIEVEMENTS_DATA } from '../data/portfolioData';
 
 /**
- * Milestones and achievements section with subtle pastel & navy highlights.
+ * Dark-theme achievements section with an electric-blue accented featured honor
+ * and clean hairline-separated competition rows.
  */
 export function Achievements() {
   const featured = ACHIEVEMENTS_DATA.items.find((item) => item.featured);
@@ -17,77 +18,79 @@ export function Achievements() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-4">
             <Reveal>
-              <p className="text-eyebrow font-semibold uppercase text-secondary-blue">
+              <p className="font-mono text-eyebrow font-medium uppercase text-cyan">
                 Achievements
               </p>
-              <h2 className="mt-3 font-serif text-h1 font-medium text-navy">
+              <h2 className="mt-3 font-display text-h1 font-bold text-ink">
                 {ACHIEVEMENTS_DATA.heading}
               </h2>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed text-secondary">
+                Hackathon awards and technical paper presentation recognitions.
+              </p>
             </Reveal>
           </div>
 
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-8 space-y-6">
             {featured && (
               <Reveal>
-                <div className="rounded-lg border border-border border-l-4 border-l-navy bg-surface p-6 sm:p-8 shadow-card transition-colors duration-200 hover:border-secondary-blue">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="inline-flex items-center gap-2 rounded-sm bg-pastel px-3 py-1 text-caption font-semibold uppercase tracking-[0.08em] text-navy">
-                      <Trophy size={14} strokeWidth={1.75} aria-hidden="true" />
-                      {featured.achievement}
+                <div className="rounded-lg border border-electric/50 bg-surface p-6 sm:p-8 shadow-glow-blue">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-cyan">
+                      <Trophy size={16} strokeWidth={1.75} aria-hidden="true" />
+                      <span>{featured.achievement}</span>
                     </span>
-                    <span className="text-caption tabular-nums font-medium text-secondary-blue">
-                      {featured.index}
+                    <span className="font-display text-xl sm:text-2xl font-bold tabular-nums text-cyan">
+                      {featured.highlightMetric}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-serif text-2xl sm:text-[1.75rem] font-medium text-navy">
+                  <h3 className="mt-5 font-display text-2xl sm:text-[1.85rem] font-bold text-ink">
                     {featured.event}
                   </h3>
 
-                  <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-border pt-4 sm:grid-cols-2">
+                  <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-secondary">
                     {featured.details.map((detail) => (
-                      <div key={detail.label}>
-                        <dt className="text-caption uppercase tracking-[0.1em] text-secondary">
-                          {detail.label}
-                        </dt>
-                        <dd className="mt-1 text-sm font-semibold text-navy">
-                          {detail.value}
-                        </dd>
-                      </div>
+                      <p key={detail.label}>
+                        <span>{detail.label}: </span>
+                        <span className="font-medium text-ink">{detail.value}</span>
+                      </p>
                     ))}
-                  </dl>
+                  </div>
                 </div>
               </Reveal>
             )}
 
-            <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="divide-y divide-border border-y border-border">
               {others.map((item, idx) => (
                 <Reveal
                   key={item.id}
-                  delay={(idx + 1) * 70}
-                  className="rounded-lg border border-border bg-surface p-6 shadow-card transition-colors duration-200 hover:border-secondary-blue"
+                  delay={(idx + 1) * 60}
+                  className="flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-1.5 rounded-sm bg-light-blue px-2.5 py-1 text-caption font-semibold text-navy">
-                      <Award size={14} strokeWidth={1.75} className="text-secondary-blue" aria-hidden="true" />
-                      {item.achievement}
-                    </span>
-                    <span className="text-caption tabular-nums text-secondary-blue">
-                      {item.index}
-                    </span>
+                  <div>
+                    <div className="flex items-center gap-2.5 font-mono text-xs font-medium text-cyan">
+                      <Award size={15} strokeWidth={1.75} aria-hidden="true" />
+                      <span>{item.achievement}</span>
+                    </div>
+
+                    <h3 className="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-ink">
+                      {item.event}
+                    </h3>
+
+                    <div className="mt-1.5 text-sm text-secondary">
+                      {item.details.map((detail) => (
+                        <p key={detail.label}>
+                          {detail.label}:{' '}
+                          <span className="font-medium text-ink">{detail.value}</span>
+                        </p>
+                      ))}
+                    </div>
                   </div>
 
-                  <h3 className="mt-4 font-serif text-xl font-medium text-navy">
-                    {item.event}
-                  </h3>
-
-                  <div className="mt-3 space-y-1 text-sm text-secondary">
-                    {item.details.map((detail) => (
-                      <p key={detail.label}>
-                        {detail.label}:{' '}
-                        <span className="font-medium text-ink">{detail.value}</span>
-                      </p>
-                    ))}
+                  <div className="shrink-0 sm:text-right">
+                    <span className="font-mono text-base font-semibold tabular-nums text-ink">
+                      {item.highlightMetric}
+                    </span>
                   </div>
                 </Reveal>
               ))}

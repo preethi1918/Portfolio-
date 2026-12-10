@@ -1,33 +1,48 @@
+import farmTwinPreview from '../assets/images/dark_farm_twin_preview_1796905403695.jpg';
+import zepgoPreview from '../assets/images/dark_zepgo_preview_1796905402654.jpg';
+import swiggyReviewPreview from '../assets/images/dark_swiggy_nlp_preview_1796905402893.jpg';
+
 export const BRAND = {
   mark: 'PREETHI',
-  tagline: 'Building intelligent solutions for real-world problems.',
+  tagline: 'Turning ideas into intelligent, human-centered software and AI systems.',
 };
 
 export const NAV_LINKS = [
-  { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About', href: '#about' },
   { id: 'skills', label: 'Skills', href: '#skills' },
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'experience', label: 'Experience', href: '#experience' },
   { id: 'achievements', label: 'Achievements', href: '#achievements' },
+];
+
+export const FOOTER_LINKS = [
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'experience', label: 'Experience', href: '#experience' },
+  { id: 'education', label: 'Education', href: '#education' },
+  { id: 'achievements', label: 'Achievements', href: '#achievements' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
 export const HERO_DATA = {
-  eyebrow: 'HELLO, WELCOME TO MY PORTFOLIO',
-  greetingPrefix: "Hi, I'm",
-  name: 'Preethi R.',
-  title: 'AI & Data Science Student',
+  name: 'PREETHI R.',
+  role: 'AI & DATA SCIENCE STUDENT',
+  headline: 'Turning Ideas Into Intelligent Solutions.',
   description:
-    'I am passionate about building intelligent applications, exploring machine learning and developing practical technology solutions that solve real-world problems.',
+    'I am an Artificial Intelligence and Data Science student passionate about building intelligent applications using AI, Machine Learning and modern technologies.',
   location: 'Trichy, Tamil Nadu, India.',
   portrait: {
     src: '/images/preethi-portrait.jpg',
-    alt: 'Professional portrait of Preethi R',
+    alt: 'Portrait of Preethi R, AI and Data Science student',
   },
-  floatingCard: {
-    heading: 'CURRENTLY EXPLORING.',
-    content: 'Artificial Intelligence, Machine Learning and Software Development.',
+  academicProfile: {
+    heading: 'Academic Profile',
+    degree: 'B.Tech Artificial Intelligence & Data Science',
+    institution: 'V.S.B. Engineering College, Karur',
+    timeline: 'Expected 2028 · CGPA 8.31',
+    focus: 'Human-Centered AI, Machine Learning & Modern Software',
   },
   resume: {
     url: '/preethi-resume.pdf',
@@ -58,26 +73,32 @@ export const SOCIAL_LINKS = [
 ];
 
 export const ABOUT_DATA = {
-  heading: 'A little about me.',
+  heading: 'Engineering intelligent systems with human-centered clarity.',
+  summaryFacts: [
+    { label: 'Program', value: 'B.Tech AI & Data Science' },
+    { label: 'Institution', value: 'V.S.B. Engineering College, Karur' },
+    { label: 'Location', value: 'Trichy, Tamil Nadu, India' },
+  ],
   paragraphs: [
     "I'm Preethi R, a B.Tech Artificial Intelligence and Data Science student at V.S.B. Engineering College, Karur.",
-    'I have a strong interest in Human-Centered Artificial Intelligence, Machine Learning and Human-AI Interaction.',
-    'I enjoy developing intelligent applications, exploring new technologies and creating practical solutions for real-world problems.',
-    'My goal is to grow as a software developer and AI professional while continuously improving my technical and problem-solving skills.',
+    'I have a strong interest in Human-Centered Artificial Intelligence, Machine Learning, and Human-AI Interaction—designing systems where predictive intelligence pairs naturally with intuitive interfaces.',
+    'From agricultural digital twins and EV range prediction engines to retrieval-based NLP analytics, I enjoy taking ideas from data exploration through to working full-stack software.',
   ],
   highlights: [
     {
-      label: 'EDUCATION',
-      value: 'B.Tech Artificial Intelligence and Data Science.',
+      index: '01',
+      label: 'Core Discipline',
+      value: 'Artificial Intelligence, Machine Learning & Data Science',
     },
     {
-      label: 'INTERESTS',
-      value:
-        'Artificial Intelligence, Machine Learning, Software Development and Data Analytics.',
+      index: '02',
+      label: 'Engineering Focus',
+      value: 'Full-Stack Web Apps, API Design & Retrieval Analytics',
     },
     {
-      label: 'CAREER GOAL',
-      value: 'Building intelligent and useful technology solutions.',
+      index: '03',
+      label: 'Objective',
+      value: 'Practical, reliable technology built for real-world impact',
     },
   ],
 };
@@ -88,96 +109,160 @@ export const EDUCATION_LIST = [
     index: '01',
     institution: 'V.S.B. Engineering College',
     degree: 'B.Tech – Artificial Intelligence and Data Science',
-    period: 'Expected Graduation: 2028',
-    metric: 'CGPA: 8.31',
-    location: 'Location: Karur, India.',
+    period: 'Expected 2028',
+    metric: 'CGPA 8.31',
+    location: 'Karur, Tamil Nadu, India',
   },
   {
     id: 'st-annes-school',
     index: '02',
     institution: "St. Anne's Girls Higher Secondary School",
-    degree: 'Higher Secondary Education',
-    period: '2023 – 2024',
-    metric: 'Percentage: 83.3%',
+    degree: 'Higher Secondary Certificate (HSC)',
+    period: 'HSC',
+    metric: '83.3%',
     location: '',
   },
   {
     id: 'little-flower-school',
     index: '03',
     institution: 'Little Flower Higher Secondary School',
-    degree: 'SSLC',
-    period: '2021 – 2022',
-    metric: 'Percentage: 85%',
+    degree: 'Secondary School Leaving Certificate (SSLC)',
+    period: 'SSLC',
+    metric: '85%',
     location: '',
   },
 ];
 
-export const SKILL_CATEGORIES = [
+export const SKILL_FILTER_CATEGORIES = [
+  { id: 'all', label: 'All' },
+  { id: 'programming', label: 'Programming Languages' },
+  { id: 'databases', label: 'Databases' },
+  { id: 'data-analytics', label: 'Data Analytics' },
+  { id: 'frameworks', label: 'Frameworks' },
+  { id: 'tools', label: 'Developer Tools' },
+];
+
+export const SKILLS_LIST = [
   {
-    id: 'programming',
-    index: '01',
-    title: 'PROGRAMMING',
-    items: ['Java', 'Python', 'C'],
+    id: 'java',
+    name: 'Java',
+    categoryId: 'programming',
+    categoryLabel: 'Programming Languages',
+    context: 'Object-oriented systems & backend services',
   },
   {
-    id: 'database',
-    index: '02',
-    title: 'DATABASE',
-    items: ['SQL', 'MySQL', 'MongoDB'],
+    id: 'python',
+    name: 'Python',
+    categoryId: 'programming',
+    categoryLabel: 'Programming Languages',
+    context: 'Machine learning, NLP & data pipelines',
   },
   {
-    id: 'data-analytics',
-    index: '03',
-    title: 'DATA ANALYTICS',
-    items: ['Excel', 'Power BI', 'Data Cleaning', 'Exploratory Data Analysis'],
+    id: 'c',
+    name: 'C',
+    categoryId: 'programming',
+    categoryLabel: 'Programming Languages',
+    context: 'Foundational algorithms & structured logic',
   },
   {
-    id: 'frameworks',
-    index: '04',
-    title: 'FRAMEWORKS',
-    items: ['React.js', 'FastAPI'],
+    id: 'sql',
+    name: 'SQL',
+    categoryId: 'databases',
+    categoryLabel: 'Databases',
+    context: 'Relational querying & analytical joins',
   },
   {
-    id: 'tools',
-    index: '05',
-    title: 'TOOLS',
-    items: ['Git', 'GitHub', 'VS Code'],
+    id: 'mysql',
+    name: 'MySQL',
+    categoryId: 'databases',
+    categoryLabel: 'Databases',
+    context: 'Structured schema & transactional storage',
   },
   {
-    id: 'soft-skills',
-    index: '06',
-    title: 'SOFT SKILLS',
-    items: ['Leadership', 'Adaptability', 'Problem-Solving', 'Team Collaboration'],
+    id: 'mongodb',
+    name: 'MongoDB',
+    categoryId: 'databases',
+    categoryLabel: 'Databases',
+    context: 'Flexible document-based data modeling',
+  },
+  {
+    id: 'excel',
+    name: 'Excel',
+    categoryId: 'data-analytics',
+    categoryLabel: 'Data Analytics',
+    context: 'Data cleaning & exploratory spreadsheets',
+  },
+  {
+    id: 'power-bi',
+    name: 'Power BI',
+    categoryId: 'data-analytics',
+    categoryLabel: 'Data Analytics',
+    context: 'Interactive dashboards & visual trends',
+  },
+  {
+    id: 'react',
+    name: 'React.js',
+    categoryId: 'frameworks',
+    categoryLabel: 'Frameworks',
+    context: 'Modular component-driven interfaces',
+  },
+  {
+    id: 'fastapi',
+    name: 'FastAPI',
+    categoryId: 'frameworks',
+    categoryLabel: 'Frameworks',
+    context: 'High-performance Python ML & REST APIs',
+  },
+  {
+    id: 'git',
+    name: 'Git',
+    categoryId: 'tools',
+    categoryLabel: 'Developer Tools',
+    context: 'Version control & branching workflows',
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    categoryId: 'tools',
+    categoryLabel: 'Developer Tools',
+    context: 'Source hosting & collaborative engineering',
+  },
+  {
+    id: 'vscode',
+    name: 'VS Code',
+    categoryId: 'tools',
+    categoryLabel: 'Developer Tools',
+    context: 'Primary IDE, debugging & extensions',
   },
 ];
 
 export const PROJECTS_DATA = {
-  heading: "Some things I've built.",
-  subtitle: 'Exploring ideas and turning them into practical technology solutions.',
+  heading: 'Featured systems & applied AI builds.',
+  subtitle: 'End-to-end machine learning, retrieval-augmented analytics, and modern web applications engineered for practical challenges.',
   items: [
     {
       id: 'farm-twin-ai',
       number: '01',
-      title: 'FARM TWIN AI',
-      category: 'Digital Agriculture Platform',
+      title: 'Farm Twin AI',
+      category: 'AI Agriculture Platform',
       description:
-        'An AI-powered digital agriculture platform designed to support farmers through crop prediction, plant disease detection, smart irrigation, crop recommendations and profit estimation using agricultural and environmental data.',
+        'An AI agriculture platform for crop prediction, plant disease detection, smart irrigation planning, and profit estimation powered by agricultural and environmental data.',
       technologies: ['Python', 'React.js', 'Java', 'Spring Boot', 'FastAPI', 'H2 Database'],
       githubUrl: 'https://github.com/preethi1918',
       liveUrl: '',
       image: {
-        src: '',
-        alt: 'FARM TWIN AI digital agriculture platform interface preview',
-        subtitle: 'Crop Prediction · Disease Detection · Smart Irrigation',
+        src: farmTwinPreview,
+        alt: 'Farm Twin AI dark-mode precision agriculture interface preview',
+        subtitle: 'Crop Prediction · Disease Detection · Smart Irrigation · Profit Estimation',
       },
     },
     {
       id: 'zepgo',
       number: '02',
       title: 'ZepGO',
-      category: 'AI-Powered EV Navigation Platform',
+      category: 'AI EV Navigation Platform',
       description:
-        'An AI-powered EV navigation platform that predicts vehicle range using battery level, traffic, weather and road conditions. It recommends optimal charging stations based on availability, cost and estimated arrival battery.',
+        'An AI-powered EV navigation platform featuring dynamic range prediction across battery state, traffic, weather, and road conditions with smart charging station recommendations.',
       technologies: [
         'React.js',
         'Python',
@@ -190,32 +275,32 @@ export const PROJECTS_DATA = {
       githubUrl: 'https://github.com/preethi1918',
       liveUrl: '',
       image: {
-        src: '',
-        alt: 'ZepGO EV navigation and range prediction platform preview',
-        subtitle: 'Range Prediction · Optimal Charging Recommendation',
+        src: zepgoPreview,
+        alt: 'ZepGO dark-mode EV smart navigation and range prediction preview',
+        subtitle: 'Range Prediction · Smart Charging Recommendations',
       },
     },
     {
       id: 'swiggy-review-intelligence',
       number: '03',
-      title: 'SWIGGY REVIEW INTELLIGENCE',
-      category: 'NLP & Retrieval-Based Analytics',
+      title: 'Swiggy Review Intelligence',
+      category: 'NLP & FAISS Retrieval Analytics',
       description:
-        'An AI-based customer review intelligence platform that analyzes customer feedback, identifies sentiment and extracts useful business insights using natural language processing and retrieval-based AI.',
+        'An AI customer review intelligence platform that performs sentiment analysis, groups recurring feedback patterns, and surfaces actionable insights via NLP and FAISS semantic search.',
       technologies: ['Python', 'Streamlit', 'NLP', 'FAISS', 'Sentence Transformers'],
       githubUrl: 'https://github.com/preethi1918',
       liveUrl: '',
       image: {
-        src: '',
-        alt: 'Swiggy Review Intelligence sentiment and insight analytics preview',
-        subtitle: 'Sentiment Analysis · FAISS Retrieval Insights',
+        src: swiggyReviewPreview,
+        alt: 'Swiggy Review Intelligence dark-mode NLP sentiment and FAISS analytics preview',
+        subtitle: 'Sentiment Analysis · NLP · FAISS Semantic Retrieval',
       },
     },
   ],
 };
 
 export const EXPERIENCE_DATA = {
-  heading: "Where I've gained experience.",
+  heading: 'Internships & industry programs.',
   items: [
     {
       id: 'infosys-springboard',
@@ -224,7 +309,7 @@ export const EXPERIENCE_DATA = {
       role: 'Software Development Intern',
       duration: 'January 2026 – March 2026',
       description:
-        'Worked on frontend performance testing, market trend analysis and consumer sentiment analysis using AI and data analytics techniques.',
+        'Worked on frontend performance testing, market trend analysis, and consumer sentiment analysis using AI and data analytics techniques.',
     },
     {
       id: 'vdart-academy',
@@ -233,48 +318,15 @@ export const EXPERIENCE_DATA = {
       role: 'Data Analytics Intern',
       duration: 'June 2026 – July 2026',
       description:
-        'Worked with Python, SQL and Excel for data cleaning and exploratory data analysis. Developed interactive Power BI dashboards to identify trends and support data-driven decisions.',
+        'Worked with Python, SQL, and Excel for data cleaning and exploratory data analysis. Built interactive Power BI dashboards to surface trends and support data-driven decisions.',
     },
     {
       id: 'smartbridge',
       index: '03',
       company: 'SmartBridge',
-      role: 'National Internship Program sponsored by Pega.',
+      role: 'Pega-sponsored National Internship Program',
       duration: '',
       description: '',
-    },
-  ],
-};
-
-export const ACHIEVEMENTS_DATA = {
-  heading: 'Milestones and achievements.',
-  items: [
-    {
-      id: 'e-mobility-hackathon',
-      index: '01',
-      event: 'E-Mobility Hackathon',
-      achievement: 'Overall Runner Up.',
-      details: [
-        { label: 'Project', value: 'ZepGO – EV Smart App.' },
-        { label: 'Prize', value: '₹10,000 cash prize.' },
-      ],
-      featured: true,
-    },
-    {
-      id: 'think-big-paper',
-      index: '02',
-      event: 'Think Big Paper Presentation',
-      achievement: 'First Prize.',
-      details: [{ label: 'Topic', value: 'AI Powered Smart Navigation.' }],
-      featured: false,
-    },
-    {
-      id: 'innovision-2026',
-      index: '03',
-      event: 'Innovision 2026 Paper Presentation',
-      achievement: 'Second Prize.',
-      details: [{ label: 'Topic', value: 'AI.' }],
-      featured: false,
     },
   ],
 };
@@ -283,51 +335,73 @@ export const CERTIFICATIONS_LIST = [
   {
     id: 'nptel-cloud-computing',
     index: '01',
-    title: 'NPTEL – Cloud Computing.',
-    detail: 'Elite Certification – 70%.',
-    image: {
-      src: '',
-      alt: 'NPTEL Cloud Computing Elite Certification',
-    },
+    issuer: 'NPTEL',
+    title: 'NPTEL Cloud Computing Elite',
+    detail: 'Elite · 70%',
   },
   {
     id: 'iot-future-skills',
     index: '02',
-    title: 'Internet of Things – Future Skills.',
-    detail: 'Certification',
-    image: {
-      src: '',
-      alt: 'Internet of Things Future Skills Certificate',
-    },
+    issuer: 'Future Skills',
+    title: 'Future Skills IoT',
+    detail: 'Verified Certification',
   },
   {
     id: 'smartbridge-internship',
     index: '03',
-    title: 'SmartBridge Internship.',
-    detail: 'National Internship Program sponsored by Pega.',
-    image: {
-      src: '',
-      alt: 'SmartBridge National Internship Program Certificate',
-    },
+    issuer: 'SmartBridge',
+    title: 'SmartBridge',
+    detail: 'Pega-sponsored National Internship Program',
   },
   {
     id: 'infosys-python-ds',
     index: '04',
-    title: 'Infosys Springboard – Python for Data Science.',
-    detail: 'Certification',
-    image: {
-      src: '',
-      alt: 'Infosys Springboard Python for Data Science Certificate',
-    },
+    issuer: 'Infosys Springboard',
+    title: 'Infosys Springboard Python for Data Science',
+    detail: 'Verified Certification',
   },
 ];
+
+export const ACHIEVEMENTS_DATA = {
+  heading: 'Awards & competitions.',
+  items: [
+    {
+      id: 'e-mobility-hackathon',
+      index: '01',
+      event: 'E-Mobility Hackathon',
+      achievement: 'Overall Runner Up',
+      highlightMetric: '₹10,000 Prize',
+      details: [
+        { label: 'Project', value: 'ZepGO' },
+        { label: 'Reward', value: '₹10,000 cash prize' },
+      ],
+      featured: true,
+    },
+    {
+      id: 'think-big-paper',
+      index: '02',
+      event: 'Think Big Paper Presentation',
+      achievement: 'First Prize',
+      highlightMetric: '1st Place',
+      details: [{ label: 'Topic', value: 'AI Powered Smart Navigation' }],
+      featured: false,
+    },
+    {
+      id: 'innovision-2026',
+      index: '03',
+      event: 'Innovision 2026',
+      achievement: 'Second Prize',
+      highlightMetric: '2nd Place',
+      details: [{ label: 'Category', value: 'Paper Presentation · AI' }],
+      featured: false,
+    },
+  ],
+};
 
 export const CONTACT_DATA = {
   heading: "Let's build something meaningful together.",
   description:
-    "I'm always interested in connecting with people, exploring opportunities and learning about innovative projects.",
+    "I'm open to connecting on AI engineering internships, machine learning research, and collaborative software development projects.",
   email: 'preethiravi981@gmail.com',
-  phone: '+91 6381912603',
-  phoneHref: 'tel:+916381912603',
   location: 'Trichy, Tamil Nadu, India.',
 };
